@@ -1,0 +1,91 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background: url("snake.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    min-height: 100vh;
+    width: 100vw;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    touch-action:none;
+}
+
+#board{
+    background: linear-gradient(green, yellow);
+    width: 90vmin;
+    height: 90vmin;
+
+    border: 2px solid black;
+
+    display: grid;
+    grid-template-rows: repeat(18, 1fr);
+    grid-template-columns: repeat(18, 1fr);
+}
+
+.head{
+    background: linear-gradient(red, yellow);
+    border: 2px solid purple;
+    transform: scale(1.02);
+    border-radius: 9px;
+}
+
+.snake{
+    background-color: purple;
+    border: 0.25vmin solid white;
+    border-radius: 12px;
+}
+
+.food{
+    background: black;
+    border: 0.25vmin solid white;
+    border-radius: 8px;
+}
+
+#scoreBox,
+#hiscoreBox{
+    position: fixed;
+    left: 20px;
+    font-weight: bold;
+    color: red;
+}
+
+#scoreBox{
+    top: 20px;
+    font-size: clamp(18px, 3vw, 39px);
+}
+
+#hiscoreBox{
+    top: 70px;
+    font-size: clamp(18px, 3vw, 39px);
+}
+
+/* Mobile Screen */
+@media (max-width: 768px){
+
+    #board{
+        width: 95vmin;
+        height: 95vmin;
+    }
+
+    #scoreBox{
+        top: 10px;
+        left: 10px;
+        font-size: 20px;
+    }
+
+    #hiscoreBox{
+        top: 40px;
+        left: 10px;
+        font-size: 20px;
+    }
+}
